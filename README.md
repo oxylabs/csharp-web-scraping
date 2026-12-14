@@ -12,6 +12,26 @@
 
 See the full article on our [website](https://oxylabs.io/blog/csharp-web-scraping?utm_source=github&utm_medium=referral&utm_content=csharp-web-scraping&groupid=877), where we also go over how to scrape dynamic pages in C#.
 
+- [What is web scraping with C#?](#what-is-web-scraping-with-c)
+- [Practical use cases](#practical-use-cases)
+- [Why choose Oxylabs?](#why-choose-oxylabs)
+- [FAQ](#faq)
+- [Learn more](#learn-more)
+- [Contacts](#contacts)
+
+## What is web scraping with C#?
+
+Web scraping with C# means fetching public web pages from a .NET program and turning their HTML
+into objects — the same job done elsewhere in Python or Node.js, kept inside the stack the rest of
+your application already uses. For a team on .NET that is worth a lot: one build, one deployment,
+one set of types.
+
+The ecosystem is small and settled. HTML Agility Pack is the long-standing parser and supports
+XPath; CSS selector support comes from its companion package. Neither runs JavaScript, so for
+client-side rendered pages you either drive a browser or have the page rendered for you. This guide
+takes the straightforward route end to end: download a listing, follow each link, extract the
+fields and write a CSV.
+
 ## Setup Development environment
 
 ```bash
@@ -308,3 +328,58 @@ dotnet run
 ```
 
 Within seconds, you will have a `books.csv` file created.
+
+## Practical use cases
+
+| Use case | What it covers |
+| --- | --- |
+| Project setup | A .NET console project with the parsing package added |
+| Downloading pages | HTML fetched into the program with `HtmlWeb` |
+| Parsing | The document queried with XPath and with CSS selectors |
+| Following links | Book links collected from a listing page and visited in turn |
+| Extracting fields | Title, price and other details read from each product page |
+| Exporting | The collected records written out to a CSV file |
+
+## Why choose Oxylabs?
+
+- **Access handled for you:** JavaScript rendering, proxy rotation and traffic challenges are the service's problem, not your code's.
+- **Built for scale:** the same infrastructure behind millions of daily requests, with a 195+ country proxy pool underneath.
+- **Output you can use:** Markdown, HTML, structured JSON or a screenshot, chosen per request.
+- **Pay for results, not attempts:** you are charged for successfully delivered results — see [pricing](https://oxylabs.io/products/web-api/scrape/pricing?utm_source=github&utm_medium=referral&utm_content=csharp-web-scraping&groupid=877).
+- **Support around the clock:** 24/7 support, trusted by 15,000+ clients globally.
+
+To evaluate our products before purchasing, you may request a free trial by submitting an inquiry. Free trials are subject to approval and involve no upfront commitment.
+
+## FAQ
+
+### Which library should I use for parsing?
+
+HTML Agility Pack for most work — it is mature, tolerant of broken markup and gives you XPath. Add its CSS selector extension if you prefer selectors, or AngleSharp when you want a parser that models the DOM more strictly.
+
+### Does HTML Agility Pack run JavaScript?
+
+No. It parses the HTML it is given, so a page that builds its content in the browser will appear almost empty. Use a browser automation library such as Playwright for .NET, or have [Web API](https://oxylabs.io/products/web-api?utm_source=github&utm_medium=referral&utm_content=csharp-web-scraping&groupid=877) render the page and return the finished HTML.
+
+### XPath or CSS selectors?
+
+Whichever expresses the query more clearly. XPath is stronger when you need to select on position or on text content; CSS selectors are shorter for ordinary class and id matching. Both are shown above.
+
+### How do I use a proxy from C#?
+
+Set a `WebProxy` with credentials on the `HttpClientHandler`, or on `HtmlWeb`'s underlying request. [Residential Proxies](https://oxylabs.io/products/residential-proxy-pool?utm_source=github&utm_medium=referral&utm_content=csharp-web-scraping&groupid=877) and [Datacenter Proxies](https://oxylabs.io/products/datacenter-proxies?utm_source=github&utm_medium=referral&utm_content=csharp-web-scraping&groupid=877) both authenticate with a username and password.
+
+### How do I keep a C# scraper from breaking on every site change?
+
+Select on stable attributes rather than generated class names, and treat an empty result as an error instead of an empty row. For supported targets, [Web API](https://oxylabs.io/products/web-api?utm_source=github&utm_medium=referral&utm_content=csharp-web-scraping&groupid=877) returns structured fields, which removes the selectors from your code altogether.
+
+## Learn more
+
+- [Web API](https://oxylabs.io/products/web-api?utm_source=github&utm_medium=referral&utm_content=csharp-web-scraping&groupid=877) — managed fetching, rendering and parsing, and its [documentation](https://developers.oxylabs.io/products/web-api?utm_source=github&utm_medium=referral&utm_content=csharp-web-scraping&groupid=877)
+- [Web scraping with C#](https://oxylabs.io/blog/csharp-web-scraping?utm_source=github&utm_medium=referral&utm_content=csharp-web-scraping&groupid=877) — the full write-up
+- [Residential Proxies](https://oxylabs.io/products/residential-proxy-pool?utm_source=github&utm_medium=referral&utm_content=csharp-web-scraping&groupid=877) and [Datacenter Proxies](https://oxylabs.io/products/datacenter-proxies?utm_source=github&utm_medium=referral&utm_content=csharp-web-scraping&groupid=877)
+- [Pricing](https://oxylabs.io/products/web-api/scrape/pricing?utm_source=github&utm_medium=referral&utm_content=csharp-web-scraping&groupid=877)
+- [Web scraping tutorials](https://github.com/oxylabs/web-scraping-tutorials) — the full index of Oxylabs tutorial repositories
+
+## Contacts
+
+If you have questions or need support, reach out at [support@oxylabs.io](mailto:support@oxylabs.io), through live chat on the [Oxylabs Dashboard](https://dashboard.oxylabs.io/?utm_source=github&utm_medium=referral&utm_content=csharp-web-scraping&groupid=877), or join our [Discord community](https://discord.gg/Pds3gBmKMH). You can also watch on [YouTube](https://www.youtube.com/@oxylabs) and follow Oxylabs on [GitHub](https://github.com/oxylabs). For enterprise inquiries, contact your dedicated account manager.
